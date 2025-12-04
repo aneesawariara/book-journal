@@ -1,0 +1,115 @@
+:root {
+    --primary-color: #442D1C;
+    --secondary-color: #743014;
+    --accent-color: #84592B;
+    --bg-color: #E8D1A7;
+    --additional-color: #9D9167;
+    --heading-font: 'Bodoni Moda', sans-serif;
+    --body-font: 'Roboto', sans-serif;
+    --text-color: #333;
+    
+}
+
+body{
+    margin: 0;
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+header,
+footer {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    text-align: center;
+    padding: 1rem;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.branding img {
+    height: 60px;
+    margin-right: 1rem;
+}
+
+#page-title {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: var(--heading-font);
+}
+
+#menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: var(--accent-color1);
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    font-weight: bold;
+    font-size: 3rem;
+    font-family: var(--heading-font);
+}
+
+/* Search Animation */
+.spinner {
+    border: 4px solid var(--additional-color);
+    border-top: 4px solid var(--accent-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none;
+}
+

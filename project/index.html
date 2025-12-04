@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="This is the Book Journal Website where you can find books to read and review books you've already read.">
+    <meta name="author" content="Aneesa Wangui Wariara">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="images/x-icon" />
+    <link rel="stylesheet" href="styles/journal.css">
+    <script type="module" src="scripts/main.js"></script>
+    <title>Book Journal</title>
+</head>
+<body>
+    <header>
+        <div class="branding">
+            <img src="images/logo.png" alt="Website Logo">
+            <span id="page-title">Book Journal</span>
+        </div>
+        <button type="button" id="menu" aria-label="Toggle Menu"></button>
+        <nav>
+            <ul class="navigation">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="#">#</a></li>
+                <li><a href="#">#</a></li>
+        
+        
+            </ul>
+        
+        </nav>
+    </header>
+    <main id="main" class="container">
+        <!-- Search section -->
+        <section id="search-section" aria-labelledby="search-title">
+            <h1 id="search-title">Search books</h1>
+            <form id="search-form" role="search" aria-label="Search books">
+                <label for="search-input" class="visually-hidden">Search books</label>
+                <input id="search-input" name="q" type="search" placeholder="Search by title, author, or ISBN"
+                    autocomplete="off" aria-describedby="search-help" />
+                <button type="submit" id="search-button">Search</button>
+                <p id="search-help" class="help-text">Powered by Open Library and Google Books.</p>
+            </form>
+    
+            <div id="search-filters" class="filters" aria-label="Filters">
+                <!-- Future: genre, author, sort options -->
+            </div>
+    
+            <div id="search-results" class="grid" aria-live="polite" aria-busy="false">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+        <div id="loading-spinner" class="spinner hidden" aria-hidden="true"></div>
+
+    
+        <!-- Lists overview (three columns like your wireframe cards) -->
+        <section id="lists-section" aria-labelledby="lists-title">
+            <h2 id="lists-title">My lists</h2>
+    
+            <div class="lists-grid">
+                <!-- Currently Reading -->
+                <article class="list-card" aria-labelledby="current-title">
+                    <h3 id="current-title">Currently reading</h3>
+                    <ul id="list-current" class="book-list">
+                        <!-- JS will render book items -->
+                    </ul>
+                    <button class="add-book-btn" data-target="current">Add book</button>
+                </article>
+    
+                <!-- Want to Read -->
+                <article class="list-card" aria-labelledby="want-title">
+                    <h3 id="want-title">Want to read</h3>
+                    <ul id="list-want" class="book-list">
+                        <!-- JS will render book items -->
+                    </ul>
+                    <button class="add-book-btn" data-target="want">Add book</button>
+                </article>
+    
+                <!-- Finished Reading -->
+                <article class="list-card" aria-labelledby="finished-title">
+                    <h3 id="finished-title">Finished reading</h3>
+                    <ul id="list-finished" class="book-list">
+                        <!-- JS will render book items -->
+                    </ul>
+                    <button class="add-book-btn" data-target="finished">Add book</button>
+                </article>
+            </div>
+        </section>
+    </main>
+    <!-- Book detail / journal modal -->
+    <section id="book-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="book-modal-title"
+        aria-modal="true">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close detail" data-action="close-modal">×</button>
+    
+            <div class="book-hero">
+                <img id="modal-cover" src="" alt="" />
+                <div class="book-meta">
+                    <h2 id="book-modal-title">Book title</h2>
+                    <p id="modal-author" class="author">Author name</p>
+                    <p id="modal-description" class="description">Description…</p>
+                </div>
+            </div>
+    
+            <div class="book-actions">
+                <div class="progress-group">
+                    <label for="progress-input">Progress</label>
+                    <input id="progress-input" type="number" min="0" max="100" step="1" value="0"
+                        aria-describedby="progress-help" />
+                    <p id="progress-help" class="help-text">Enter percentage complete.</p>
+                    <progress id="progress-bar" value="0" max="100">0%</progress>
+                </div>
+    
+                <div class="notes-group">
+                    <label for="notes-input">Notes & review</label>
+                    <textarea id="notes-input" rows="6" placeholder="Thoughts, quotes, takeaways…"></textarea>
+                </div>
+    
+                <div class="list-move-group">
+                    <label for="list-select">Move to list</label>
+                    <select id="list-select">
+                        <option value="current">Currently reading</option>
+                        <option value="want">Want to read</option>
+                        <option value="finished">Finished reading</option>
+                    </select>
+                </div>
+    
+                <div class="modal-buttons">
+                    <button id="save-entry" class="primary">Save</button>
+                    <button id="delete-entry" class="danger">Remove from list</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-backdrop" data-action="close-modal" aria-hidden="true"></div>
+    </section>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <a class="logo" href="/">Book Journal</a>
+            <ul class="footer-nav">
+                <li><a href="#" data-link="home">Home</a></li>
+                <li><a href="#" data-link="discover">Discover</a></li>
+                <li><a href="#" data-link="journal">Journal</a></li>
+                <li><a href="#" data-link="profile">Profile</a></li>
+            </ul>
+            <ul class="social">
+                <li><a href="#" aria-label="Instagram">Instagram</a></li>
+                <li><a href="#" aria-label="Facebook">Facebook</a></li>
+                <li><a href="#" aria-label="Twitter">Twitter</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <ul class="legal">
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Terms of service</a></li>
+            </ul>
+            <p>© 2025 Book Journal. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Templates for JS rendering -->
+    <template id="tpl-search-result">
+        <div class="result-card">
+            <img class="result-cover" src="" alt="" />
+            <div class="result-body">
+                <h4 class="result-title"></h4>
+                <p class="result-author"></p>
+                <p class="result-desc"></p>
+                <div class="result-actions">
+                    <button data-action="add-current">Add to Currently Reading</button>
+                    <button data-action="add-want">Add to Want to Read</button>
+                    <button data-action="add-finished">Add to Finished</button>
+                    <button data-action="open-detail">Details</button>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <template id="tpl-book-item">
+        <li class="book-item">
+            <button class="cover-btn" data-action="open-detail">
+                <img class="book-cover" src="" alt="" />
+            </button>
+            <div class="book-info">
+                <h4 class="book-title"></h4>
+                <p class="book-author"></p>
+                <progress class="book-progress" value="0" max="100">0%</progress>
+            </div>
+            <div class="book-item-actions">
+                <button data-action="move">Move</button>
+                <button data-action="remove">Remove</button>
+            </div>
+        </li>
+    </template>
+    
+</body>
+</html>
