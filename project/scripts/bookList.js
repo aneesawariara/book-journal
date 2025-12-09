@@ -7,11 +7,11 @@ const bookItemTemplate = document.getElementById("tpl-book-item");
  */
 
 export function makeBookItem(info, listId) {
-    const clone = bookItemTemplate.contentEditable.cloneNode(true);
+    const clone = bookItemTemplate.content.cloneNode(true);
 
     clone.querySelector(".book-title").textContent = info.title || "No title";
     clone.querySelector(".book-author").textContent = info.authors?.join(",") || "Unknown author";
-    clone.querySelector(".book-cover").src = info.imageLinks?.thumbnail || "assets/default-cover.png";
+    clone.querySelector(".book-cover").src = info.cover || "assets/default-cover.png";
 
     if (listId) {
         const list = document.getElementById(listId);
