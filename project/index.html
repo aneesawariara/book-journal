@@ -26,9 +26,7 @@
         <nav>
             <ul class="navigation">
                 <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="#">#</a></li>
-                <li><a href="#">#</a></li>
-        
+                <li><a href="journal.html">My Journal</a></li>
         
             </ul>
         
@@ -96,65 +94,52 @@
     <!-- Book detail / journal modal -->
     <section id="book-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="book-modal-title"
         aria-modal="true">
-        <div class="modal-content">
-            <button class="modal-close" aria-label="Close detail" data-action="close-modal">×</button>
-    
-            <div class="book-hero">
-                <img id="modal-cover" src="" alt="" />
-                <div class="book-meta">
-                    <h2 id="book-modal-title">Book title</h2>
-                    <p id="modal-author" class="author">Author name</p>
-                    <p id="modal-description" class="description">Description…</p>
+    <div class="modal-content">
+
+        <div class="book-hero">
+            <div class="book-meta">
+                <h2>Journal Entry</h2>
+
+                <div class="input-group">
+                    <label for="book-title-input">Book Title</label>
+                    <input id="book-title-input" type="text" placeholder="Enter book title" />
                 </div>
-            </div>
-    
-            <div class="book-actions">
-                <div class="progress-group">
-                    <label for="progress-input">Progress</label>
-                    <input id="progress-input" type="number" min="0" max="100" step="1" value="0"
-                        aria-describedby="progress-help" />
-                    <p id="progress-help" class="help-text">Enter percentage complete.</p>
-                    <progress id="progress-bar" value="0" max="100">0%</progress>
-                </div>
-    
-                <div class="notes-group">
-                    <label for="notes-input">Notes & review</label>
-                    <textarea id="notes-input" rows="6" placeholder="Thoughts, quotes, takeaways…"></textarea>
-                </div>
-    
-                <div class="list-move-group">
-                    <label for="list-select">Move to list</label>
-                    <select id="list-select">
-                        <option value="current">Currently reading</option>
-                        <option value="want">Want to read</option>
-                        <option value="finished">Finished reading</option>
-                    </select>
-                </div>
-    
-                <div class="modal-buttons">
-                    <button id="save-entry" class="primary">Save</button>
-                    <button id="delete-entry" class="danger">Remove from list</button>
+
+                <div class="input-group">
+                    <label for="book-author-input">Author</label>
+                    <input id="book-author-input" type="text" placeholder="Enter author name" />
                 </div>
             </div>
         </div>
-        <div class="modal-backdrop" data-action="close-modal" aria-hidden="true"></div>
-    </section>
+
+        <div class="book-actions">
+            <div class="notes-group">
+                <label for="notes-input">Notes & Review</label>
+                <textarea id="notes-input" rows="6" placeholder="Thoughts, quotes, takeaways…"></textarea>
+            </div>
+
+            <div class="rating-group">
+                <label>Rating</label>
+                <div id="star-rating" class="stars">
+                    <span data-value="1">★</span>
+                    <span data-value="2">★</span>
+                    <span data-value="3">★</span>
+                    <span data-value="4">★</span>
+                    <span data-value="5">★</span>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="save-entry" class="primary">Save</button>
+                <button id="delete-entry" class="danger">Remove</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop" data-action="close-modal" aria-hidden="true"></div>
+</section>
+
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-top">
-            <a class="logo" href="/">Book Journal</a>
-            <ul class="footer-nav">
-                <li><a href="#" data-link="home">Home</a></li>
-                <li><a href="#" data-link="discover">Discover</a></li>
-                <li><a href="#" data-link="journal">Journal</a></li>
-                <li><a href="#" data-link="profile">Profile</a></li>
-            </ul>
-            <ul class="social">
-                <li><a href="#" aria-label="Instagram">Instagram</a></li>
-                <li><a href="#" aria-label="Facebook">Facebook</a></li>
-                <li><a href="#" aria-label="Twitter">Twitter</a></li>
-            </ul>
-        </div>
         <div class="footer-bottom">
             <ul class="legal">
                 <li><a href="#">Privacy policy</a></li>
@@ -190,10 +175,23 @@
             <div class="book-info">
                 <h4 class="book-title"></h4>
                 <p class="book-author"></p>
-                <progress class="book-progress" value="0" max="100">0%</progress>
+                <!-- Progress bar (hidden by default, shown only in current list) -->
+                <div class="progress-wrapper hidden">
+                    <progress class="progress-bar" value="0" max="100"></progress>
+                    <input type="number" class="progress-input" min="0" max="100" value="0">
+                    <button class="update-progress">Update</button>
+                    <button class="move-finished">Mark Finished</button>
+                </div>
             </div>
+            
+        
             <div class="book-item-actions">
                 <button data-action="move">Move</button>
+                <select class="move-select hidden">
+                    <option value="list-current">Currently Reading</option>
+                    <option value="list-want">Want to Read</option>
+                    <option value="list-finished">Finished Reading</option>
+                </select>
                 <button data-action="remove">Remove</button>
             </div>
         </li>

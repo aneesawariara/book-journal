@@ -182,7 +182,7 @@ h1 {
     margin-top: 2rem;
     margin-left: 2rem;
     margin-right: 2rem;
-    
+  
 }
 
 #lists-title{
@@ -200,7 +200,10 @@ h2, h3{
 #save-entry,
 #delete-entry,
 .result-actions button,
-.book-item-actions button{
+.book-item-actions button,
+.remove-entry,
+.update-progress,
+.move-finished{
     background-color: var(--secondary-color);
     color: #fff;
     border: none;
@@ -215,7 +218,10 @@ h2, h3{
 #save-entry:hover,
 #delete-entry:hover,
 .result-actions button:hover,
-.book-item-actions button:hover{
+.book-item-actions button:hover,
+.remove-entry:hover,
+.update-progress:hover,
+.move-finished:hover{
     background-color: var(--primary-color);
     transform: translateY(-2px);
 }
@@ -231,7 +237,7 @@ h2, h3{
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 1rem;
     margin-top: 1rem;
 }
@@ -249,3 +255,201 @@ h2, h3{
   height: auto;
   margin-bottom: 0.5rem;
 }
+
+.book-progress {
+    width: 100%;
+    max-width: 120px;
+    /* keeps it inside card */
+    height: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 0.4rem;
+}
+
+.book-item-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    
+}
+
+.book-item-actions button{
+    margin-top: 2rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.move-select.hidden {
+    display: none;
+}
+
+.move-select {
+    margin-left: 0.5rem;
+    padding: 0.3rem;
+    border-radius: 4px;
+}
+
+.stars {
+    display: flex;
+    gap: 0.3rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.stars span {
+    outline: var(--secondary-color);
+    transition: color 0.2s;
+}
+
+.stars span.active {
+    color: rgba(235, 200, 3, 0.788);
+}
+
+.modal{
+    margin: 2rem;
+    margin-right: 2rem;
+}
+
+/* General input + textarea styling */
+.input-group input,
+.notes-group textarea {
+    width: 85%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus state */
+.input-group input:focus,
+.notes-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1),
+        0 0 4px var(--primary-color);
+}
+
+/* Labels */
+.input-group label,
+.notes-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+#journal-list{
+    list-style: none;
+}
+.journal-item {
+    margin: 1rem 0;
+    opacity: 0;
+    /* start invisible */
+    transform: translateY(20px);
+    /* slight slide up */
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Card layout */
+.journal-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-radius: 8px;
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.journal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Info section */
+.journal-info {
+    flex: 1;
+}
+
+.journal-info h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+}
+
+.journal-info .author {
+    font-style: italic;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.journal-info .rating {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.journal-info .notes {
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.progress-wrapper {
+    margin-top: 0.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    appearance: none;
+    /* remove default browser style */
+}
+
+
+.progress-bar::-webkit-progress-bar {
+    background-color: #eee;
+    border-radius: 6px;
+}
+
+.progress-bar::-webkit-progress-value {
+    background-color: var(--additional-color);
+    border-radius: 6px;
+}
+
+
+
+.progress-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.progress-input {
+    width: 60px;
+    padding: 0.2rem;
+}
+
+
+

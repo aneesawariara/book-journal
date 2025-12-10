@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="This is the Book Journal Website where you can find books to read and review books you've already read.">
+    <meta name="author" content="Aneesa Wangui Wariara">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="images/x-icon" />
+    <link rel="stylesheet" href="styles/journal.css">
+    <script type="module" src="scripts/main.js"></script>
+    <title>Book Journal</title>
+</head>
+
+<body>
+    <header>
+        <div class="branding">
+            <img src="images/logo.png" alt="Website Logo">
+            <span id="page-title">Book Journal</span>
+        </div>
+        <button type="button" id="menu" aria-label="Toggle Menu"></button>
+        <nav>
+            <ul class="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="journal.html" aria-current="page">My Journal</a></li>
+
+            </ul>
+
+        </nav>
+    </header>
+    <main>
+        <h1> My Journal Entries</h1>
+        <ul id="journal-list" class="journal-list">
+            <!-- Entries will be rendered here -->
+        </ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="legal">
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Terms of service</a></li>
+            </ul>
+            <p>© 2025 Book Journal. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
